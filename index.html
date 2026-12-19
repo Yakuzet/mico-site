@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MICO: the tiny console with big chips</title>
+<meta name="description" content="MICO is a fantasy console: an honest 8-bit machine with 1.5 KB of RAM, and cartridge chips that go beyond it. Play, make and publish games.">
+<meta name="theme-color" content="#07050d">
+<meta property="og:title" content="MICO: the tiny console with big chips">
+<meta property="og:description" content="An honest 8-bit fantasy console, and cartridges that bring a 3D chip, a voice, a bigger screen and a second core.">
+<meta property="og:image" content="https://yakuzet.github.io/mico-site/img/og.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top" aria-label="MICO home"><span class="logo" data-h="22"></span></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#story">Console</a>
+    <a href="#chips">Chips</a>
+    <a href="#games">Games</a>
+    <a href="#licenses">Licenses</a>
+    <a href="#download">Download</a>
+  </nav>
+  <div class="nav-right">
+    <button class="acct-btn" id="acctBtn" type="button">Log in</button>
+    <a class="btn btn-small" href="#licenses">Buy</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ======================= The scroll story: the console opens ======================= -->
+<section class="story" id="story" aria-label="Inside MICO">
+  <div class="stage" id="stage">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="viewport" id="viewport" aria-hidden="true">
+      <div class="camera" id="camera"></div>
+    </div>
+
+    <div class="cap cap-hero" data-a="0" data-b="0.085">
+      <p class="eyebrow">Fantasy console</p>
+      <h1>Tiny console.<br><span class="grad">Big chips.</span></h1>
+      <p class="lede">An honest 8-bit machine with 1.5 KB of RAM, and cartridges that bring the rest.</p>
+      <div class="cta">
+        <a class="btn" href="#download">Download for Windows</a>
+        <a class="btn btn-ghost" href="#licenses">See licenses</a>
+      </div>
+      <p class="scroll-hint">Scroll to open it</p>
+    </div>
+
+    <div class="cap cap-side" data-a="0.12" data-b="0.27">
+      <p class="eyebrow pink">The cartridge</p>
+      <h2>Every game is a cartridge.</h2>
+      <p>From 1 KB to 1 MB of ROM, seen 8 KB at a time. Plug it in: the console reads the chips on board and boots it.</p>
+    </div>
+
+    <div class="cap cap-side" data-a="0.31" data-b="0.49">
+      <p class="eyebrow cyan">Inside the console</p>
+      <h2>An honest 8-bit.</h2>
+      <ul class="stats">
+        <li><b>369</b><span>kHz CPU, 6502-style</span></li>
+        <li><b>1.5</b><span>KB of RAM</span></li>
+        <li><b>32</b><span>sprites, 8 units a line</span></li>
+        <li><b>5</b><span>sound channels</span></li>
+        <li><b>64</b><span>colours</span></li>
+        <li><b>30</b><span>frames a second</span></li>
+      </ul>
+    </div>
+
+    <div class="cap cap-side" data-a="0.52" data-b="0.64">
+      <p class="eyebrow gold">Every byte counts</p>
+      <h2>12,288 cycles a frame.</h2>
+      <p>Game logic, music and drawing all have to fit. No multiply, no divide, no interrupts. The limits are the point: they make the games.</p>
+    </div>
+
+    <div class="cap cap-side" data-a="0.68" data-b="0.97">
+      <p class="eyebrow green">Inside the cartridge</p>
+      <h2>Chips that go beyond the console.</h2>
+      <p>When a game needs more, its cartridge brings it: a 3D chip, a voice, a bigger screen, a second CPU core, a save that lasts.</p>
+      <ol class="chip-list" id="chipList"></ol>
+    </div>
+
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+  </div>
+</section>
+
+<!-- ======================= Chips ======================= -->
+<section class="section" id="chips">
+  <div class="wrap">
+    <p class="eyebrow gold center">PREMIUM chips</p>
+    <h2 class="big center">One line of code.<br>A whole new machine.</h2>
+    <p class="sub center">A game picks its chips with a single <code>.cart</code> line. Every cartridge with a PREMIUM chip boots with a gold logo and an icon for each chip.</p>
+
+    <div class="cards" id="chipCards"></div>
+  </div>
+</section>
+
+<!-- ======================= Screens ======================= -->
+<section class="section section-dark" id="screens">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow cyan">Three screens</p>
+      <h2 class="big">From 192 × 160<br>to 384 × 320.</h2>
+      <p class="sub">Every MICO plays the classic 192 × 160 screen. One line, <code>.cart res 240</code>, gives a game 256 × 240 and a 32 × 32 tile world. The Resolution Expander chip plugs in 384 × 320, a 64 × 64 tile world, 50% more sprites per line and sprites up to 32 × 32.</p>
+      <div class="res-keys">
+        <button type="button" data-res="0" class="on">192 × 160</button>
+        <button type="button" data-res="1">256 × 240</button>
+        <button type="button" data-res="2">384 × 320</button>
+      </div>
+    </div>
+    <figure class="res-figure" id="resFigure">
+      <div class="res-screen">
+        <img src="img/games/delivery2-shot.png" alt="A 384 by 320 game screen from Last Delivery 2" width="384" height="320" loading="lazy">
+        <i class="res-box r2" data-l="384 × 320 · Resolution Expander"></i>
+        <i class="res-box r1" data-l="256 × 240 · res 240"></i>
+        <i class="res-box r0" data-l="192 × 160 · every MICO"></i>
+      </div>
+      <figcaption>Drawn to scale. Last Delivery 2 on the Resolution Expander.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ======================= Games ======================= -->
+<section class="section" id="games">
+  <div class="wrap">
+    <p class="eyebrow pink center">Games</p>
+    <h2 class="big center">Made to fit. Made to play.</h2>
+    <p class="sub center">Every game in the MICO Store comes in a real box: turn it in your hands, read the back, see the chips inside. Buy it with Micoin and it lands in your Library, on any computer you log in to.</p>
+  </div>
+  <div class="rail" id="gameRail" tabindex="0" aria-label="Games in the MICO Store"></div>
+  <p class="note center" id="gamesNote">Prices in Micoin, from the MICO Store.</p>
+</section>
+
+<!-- ======================= Features ======================= -->
+<section class="section" id="features">
+  <div class="wrap">
+    <p class="eyebrow cyan center">The app</p>
+    <h2 class="big center">A whole console on your desktop.</h2>
+    <div class="bento">
+      <article class="tile t-wide t-store">
+        <h3>The MICO Store</h3>
+        <p>A rotating showcase, aisles for LEGACY, standard and PREMIUM games, and a page for every game with its box, screenshots and stars. 90% of every purchase goes to the game's developer.</p>
+      </article>
+      <article class="tile t-coin">
+        <div class="coin" aria-hidden="true">M</div>
+        <h3>Micoin</h3>
+        <p>MICO's own coin. Get it from codes, spend it in the Store. It is not real money.</p>
+      </article>
+      <article class="tile">
+        <h3>Your games, anywhere</h3>
+        <p>Log in and your Library, Micoin, play time and purchases follow you to any computer.</p>
+      </article>
+      <article class="tile">
+        <h3>A box you can hold</h3>
+        <p>Drag a game's 3D box to see the cover, the spine and the back, lit softly over its reflection.</p>
+      </article>
+      <article class="tile t-dev">
+        <h3>Make your own</h3>
+        <p>The DEVELOPER tier opens the Dev tab: an assembler, a live CPU meter, and the hardware manual. Then publish your game from the Store in one click.</p>
+        <a class="link" href="https://github.com/Yakuzet/mico">Get the MICO SDK</a>
+      </article>
+      <article class="tile t-wide t-tour">
+        <h3>Take the tour</h3>
+        <p>Press <kbd>?</kbd> anywhere in the app: the mainboard, the cartridge chips, a timeline of consoles, and what 8 KB can hold.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Compare ======================= -->
+<section class="section section-dark" id="compare">
+  <div class="wrap narrow">
+    <p class="eyebrow gold center">The rule</p>
+    <h2 class="big center">Never stronger than the NES.<br><span class="grad">Except in colour.</span></h2>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th></th><th>NES (1983)</th><th>MICO</th></tr></thead>
+        <tbody>
+          <tr><th>CPU</th><td>1.79 MHz</td><td>~0.37 MHz</td></tr>
+          <tr><th>RAM</th><td>2 KB</td><td>1.5 KB</td></tr>
+          <tr><th>Screen</th><td>256 × 240</td><td>192 × 160</td></tr>
+          <tr><th>Sprites</th><td>64, 8 per line</td><td>32, 8 units per line</td></tr>
+          <tr><th>Colours on screen</th><td>25 of 54</td><td>all 64, by raster</td></tr>
+          <tr><th>Cartridge</th><td>up to 1 MB with mappers</td><td>1 KB to 1 MB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note center">Cartridge chips are the exception, by design: like the expansion chips in the cartridges of old.</p>
+  </div>
+</section>
+
+<!-- ======================= Licenses ======================= -->
+<section class="section" id="licenses">
+  <div class="wrap">
+    <p class="eyebrow pink center">Console licenses</p>
+    <h2 class="big center">Pick your MICO.</h2>
+    <p class="sub center">Your license decides which cartridges your console plays. Buy it with Micoin and it is active at once, on every computer you log in to. Upgrading pays only the difference.</p>
+    <div class="tiers" id="tiers"></div>
+    <div class="disclaimer" id="disclaimer">
+      <strong>Micoin is not real money.</strong>
+      <span id="disclaimerText">These prices are not real and never will be. If you want to support MICO, support options will come later.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Download ======================= -->
+<section class="section download" id="download">
+  <div class="wrap center">
+    <span class="logo logo-big" data-h="64"></span>
+    <h2 class="big">Get MICO.</h2>
+    <p class="sub center">The MICO app for Windows: the console, the Store, your Library and the Dev tab.</p>
+    <div class="cta center">
+      <a class="btn btn-big" id="dlBtn" href="https://github.com/Yakuzet/mico/releases/latest">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 5.5l7.5-1v7H3zm0 13l7.5 1v-7H3zm8.5 1.1L21 21v-8.5h-9.5zm0-15.2v7.1H21V3z"/></svg>
+        Download for Windows
+      </a>
+    </div>
+    <p class="note" id="dlNote">The latest release on GitHub.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="logo" data-h="18"></span>
+    <p>MICO is a fantasy console by MICO Team. Developed by Yakuzet.</p>
+    <p><a href="https://github.com/Yakuzet/mico">MICO SDK on GitHub</a> · <a href="#licenses">Licenses</a> · <a href="#download">Download</a></p>
+  </div>
+</footer>
+
+<!-- ======================= Account dialog ======================= -->
+<dialog class="modal" id="acct">
+  <form method="dialog" class="modal-x"><button aria-label="Close">×</button></form>
+
+  <div class="pane" id="paneAuth">
+    <span class="logo" data-h="28"></span>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="login" class="on">Log in</button>
+      <button type="button" role="tab" data-tab="signup">Sign up</button>
+    </div>
+    <form id="authForm" autocomplete="on" novalidate>
+      <label class="f f-signup" hidden>Username
+        <input name="username" autocomplete="username" pattern="[A-Za-z0-9_]{3,24}" maxlength="24" placeholder="3 to 24 letters, digits or _">
+      </label>
+      <label class="f">Email
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+      <label class="f">Password
+        <input name="password" type="password" autocomplete="current-password" minlength="6" required>
+      </label>
+      <p class="msg" id="authMsg" role="status"></p>
+      <button class="btn btn-wide" id="authGo" type="submit">Log in</button>
+      <p class="fine">The same MICO account as in the app.</p>
+    </form>
+  </div>
+
+  <div class="pane" id="paneMe" hidden>
+    <p class="eyebrow">Your MICO account</p>
+    <h3 id="meName">player</h3>
+    <div class="me-grid">
+      <div><span>Micoin</span><b id="meCoin">0</b></div>
+      <div><span>Console license</span><b id="meTier">none</b></div>
+    </div>
+    <form id="redeemForm" class="redeem">
+      <label class="f">Redeem a code
+        <input name="code" placeholder="CODE-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+      </label>
+      <button class="btn btn-ghost" type="submit">Redeem</button>
+    </form>
+    <p class="msg" id="meMsg" role="status"></p>
+    <div class="me-actions">
+      <a class="btn" href="#licenses" id="meLic">Console licenses</a>
+      <button class="btn btn-ghost" type="button" id="logout">Log out</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/logo.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/account.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
