@@ -152,18 +152,17 @@
     } catch { /* the bundled prices stay */ }
   })();
 
-  // ------------------------------------------------------------ download: the latest release's Windows setup
+  // ------------------------------------------------------------ download: the setup is served by this site
+  // (download/latest.json, written by tools/mksetup.js: the version and the files, GitHub release shape)
   (async () => {
     try {
-      const r = await fetch('https://api.github.com/repos/Yakuzet/mico/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
+      const r = await fetch('download/latest.json', { cache: 'no-store' });
       if (!r.ok) return;
       const j = await r.json();
-      const a = (j.assets || []).find(x => /setup.*\.exe$|\.exe$/i.test(x.name)) || (j.assets || []).find(x => /\.msi$/i.test(x.name));
-      if (a) {
-        $('#dlBtn').href = a.browser_download_url;
-        $('#dlNote').textContent = `MICO ${j.tag_name} · ${a.name} · ${(a.size / 1048576).toFixed(0)} MB`;
-      } else $('#dlNote').textContent = `Latest release: MICO ${j.tag_name}, on GitHub.`;
-    } catch { /* the plain link stays */ }
+      const setup = (j.assets || []).find(x => x.name === 'MICO-Setup.exe');
+      const app = (j.assets || []).find(x => x.name === 'MICO-win-x64.zip');
+      if (setup) $('#dlNote').textContent = `MICO ${j.tag_name} · Windows 10 and 11 · setup ${Math.max(1, Math.round(setup.size / 1024))} KB` + (app ? `, downloads ${(app.size / 1048576).toFixed(0)} MB` : '');
+    } catch { /* the plain note stays */ }
   })();
 
   // ------------------------------------------------------------ the account dialog
