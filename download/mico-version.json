@@ -37,12 +37,13 @@
   {
    "path": "CHANGELOG.md",
    "kind": "engine",
-   "size": 16906,
-   "sha256": "35df7c12a4ac7a264c7f22e9a4f8d95b06e599cc6bae67dde9928cae91098736",
+   "size": 17811,
+   "sha256": "99066d17125dd00adbf11a5e0e22729926d3e4e0b006da6b218cc189029f1463",
    "old": [
     "0bb76b3844d3814a26cb30453d5cc7190e6f8272d8628c4128820bd23eb57bb6",
     "181de21c9361333062dcd87083f9aa7b7eafd9cf8072cf8da67e690ed94eb49e",
     "214402403eb118146ca5b14f88e576dc1a5f018cdf170f83297ec907e6e47317",
+    "35df7c12a4ac7a264c7f22e9a4f8d95b06e599cc6bae67dde9928cae91098736",
     "36c1bd406391605e5659400ef0c6c2cca6117edcff434c4ce773d779498f748c",
     "4ef0f8559cd2a70a392ccbe02480e0d72e7286f0a065995b5172ac3507df01c1",
     "6f1a8a5191484c24d62692c595e7557ddb70d84a448828fe18d1c72ffd458787",
@@ -1470,6 +1471,12 @@
    "text": "- **The MICO kit.** Console, editor and shelf in your browser.\n- **Tutorial.** Your first game, step by step.\n- **Hardware guide.** Every trick of the console.\n- **Make games with Claude.** Claude helps you build.\n- **Starter games.** A small game and \"hello\".\n- **Checker.** Tests your game, takes screenshots.\n- **Licenses.** Get yours from the MICO owner."
   },
   {
+   "version": "2.3.2",
+   "date": "May 2024",
+   "breaking": false,
+   "text": "- **Fixed.** Your rebound keys survive a restart."
+  },
+  {
    "version": "2.3.0",
    "date": "March 2024",
    "breaking": false,
@@ -1482,16 +1489,70 @@
    "text": "- **Boot logo.** With its own sound.\n- **MC-8 is now MICO.** The Mini Entertainment Computer.\n- **.mico cartridges.** Games get their own file.\n- **Licensed cartridges.** Like on the NES.\n- **Cartridge shelf.** Pick a game and play."
   },
   {
+   "version": "2.1.3",
+   "date": "October 2023",
+   "breaking": false,
+   "text": "- **Fixed.** Flipped tiles showed one wrong row."
+  },
+  {
    "version": "2.1.0",
    "date": "August 2023",
    "breaking": false,
    "text": "- **Final screen.** 192 × 160 pixels.\n- **Tile graphics.** Picture memory shrinks to 640 bytes.\n- **Smooth scrolling.** No more pop-in at the edges.\n- **Flip and recolour tiles.** New worlds from old tiles.\n- **Tile sets anywhere.** Pick them from the whole cartridge.\n- **Bigger editor picture.** Sizes, hidden editor, fullscreen."
   },
   {
+   "version": "2.0.1",
+   "date": "June 2023",
+   "breaking": false,
+   "text": "- **Fixed.** Sprites no longer flicker at the screen edge."
+  },
+  {
    "version": "2.0.0",
    "date": "April 2023",
    "breaking": false,
    "text": "- **Bigger screen.** 128 × 120 pixels.\n- **More power.** 50% more processor time.\n- **8 KB cartridges.** Twice the room.\n- **Strict memory.** 1.5 KB for every game.\n- **More picture memory.** Enough for the whole screen.\n- **8 sprites.** Three colours, two sizes.\n- **3 sound channels.** Square, triangle, noise and saw.\n- **64 colours.** Smooth gradients, line by line.\n- **Hardware scrolling.** Worlds can move.\n- **\"Cartridge full\".** A clear message over 8 KB.\n- **Art packer.** Squeezes your graphics."
+  },
+  {
+   "version": "1.9.7",
+   "date": "February 2023",
+   "breaking": false,
+   "text": "- **Clearer errors.** The faulty line lights up.\n- **Fixed.** A rare freeze in long programs."
+  },
+  {
+   "version": "1.8.5",
+   "date": "December 2022",
+   "breaking": false,
+   "text": "- **Fixed.** Sprites at the right edge drew too far."
+  },
+  {
+   "version": "1.8.2",
+   "date": "November 2022",
+   "breaking": false,
+   "text": "- **Your code is kept.** The editor remembers it."
+  },
+  {
+   "version": "1.6.1",
+   "date": "September 2022",
+   "breaking": false,
+   "text": "- **Fixed.** Title screens no longer flash at start."
+  },
+  {
+   "version": "1.1.0",
+   "date": "May 2022",
+   "breaking": false,
+   "text": "- **Title screens.** Games can open with a title.\n- **Second sound channel.** Music and effects together."
+  },
+  {
+   "version": "1.0.7",
+   "date": "April 2022",
+   "breaking": false,
+   "text": "- **Faster builds.** Assembling takes a blink.\n- **Fixed.** No more click when a note stops."
+  },
+  {
+   "version": "1.0.2",
+   "date": "February 2022",
+   "breaking": false,
+   "text": "- **Fixed.** Errors point to the right line."
   },
   {
    "version": "1.0.0",
