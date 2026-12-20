@@ -1,49 +1,39 @@
 {
- "currency": "Micoin",
- "tiers": [
-  {
-   "id": "basic",
-   "name": "BASIC",
-   "plays": [
-    "legacy"
-   ],
-   "dev": false
+  "currency": "Micoin",
+  "tiers": [
+    {
+      "id": "basic",
+      "name": "BASIC",
+      "plays": [
+        "legacy"
+      ],
+      "dev": false
+    },
+    {
+      "id": "standard",
+      "name": "STANDARD",
+      "plays": [
+        "legacy",
+        "standard"
+      ],
+      "dev": false
+    },
+    {
+      "id": "premium",
+      "name": "PREMIUM",
+      "plays": [
+        "legacy",
+        "standard",
+        "premium"
+      ],
+      "dev": false
+    }
+  ],
+  "licenses": {
+    "basic": 665,
+    "standard": 1325,
+    "premium": 1990,
+    "developer": 3315
   },
-  {
-   "id": "standard",
-   "name": "STANDARD",
-   "plays": [
-    "legacy",
-    "standard"
-   ],
-   "dev": false
-  },
-  {
-   "id": "premium",
-   "name": "PREMIUM",
-   "plays": [
-    "legacy",
-    "standard",
-    "premium"
-   ],
-   "dev": false
-  },
-  {
-   "id": "developer",
-   "name": "DEVELOPER",
-   "plays": [
-    "legacy",
-    "standard",
-    "premium"
-   ],
-   "dev": true
-  }
- ],
- "licenses": {
-  "basic": 665,
-  "standard": 1325,
-  "premium": 1990,
-  "developer": 3315
- },
- "disclaimer": "These prices are not real and never will be. If you want to support MICO, support options will come later."
+  "disclaimer": "These prices are not real and never will be. If you want to support MICO, support options will come later."
 }

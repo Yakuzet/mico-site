@@ -87,21 +87,23 @@
   // ------------------------------------------------------------ licenses
   let PRICES = null;
   const TIER_INFO = {
-    basic: { look: 'grey', lines: [['LEGACY games', 1], ['Standard games', 0], ['PREMIUM games and chips', 0], ['Dev tab and publishing', 0]], tag: 'Classic 192 × 160 carts' },
-    standard: { look: 'rainbow', lines: [['LEGACY games', 1], ['Standard games', 1], ['PREMIUM games and chips', 0], ['Dev tab and publishing', 0]], tag: 'Adds the 256 × 240 screen' },
-    premium: { look: 'gold', lines: [['LEGACY games', 1], ['Standard games', 1], ['PREMIUM games and chips', 1], ['Dev tab and publishing', 0]], tag: 'Every game. The gold logo.', best: true },
-    developer: { look: 'rainbow', lines: [['LEGACY games', 1], ['Standard games', 1], ['PREMIUM games and chips', 1], ['Dev tab and publishing', 1]], tag: 'Make games and sell them' },
+    basic: { look: 'grey', lines: [['LEGACY games', 1], ['Standard games', 0], ['PREMIUM games and chips', 0]], tag: 'Classic 192 × 160 carts' },
+    standard: { look: 'rainbow', lines: [['LEGACY games', 1], ['Standard games', 1], ['PREMIUM games and chips', 0]], tag: 'Adds the 256 × 240 screen' },
+    premium: { look: 'gold', lines: [['LEGACY games', 1], ['Standard games', 1], ['PREMIUM games and chips', 1]], tag: 'Every game. The gold logo.', best: true },
   };
-  const IDS = ['none', 'basic', 'standard', 'premium', 'developer'];
-  const tierName = t => t > 0 ? IDS[t].toUpperCase() : 'none';
+  // the Developer add-on: on top of any tier, its own price (never a difference)
+  const DEV_INFO = { lines: [['The Dev tab: assembler, CPU meter, manual', 1], ['Publish your games in the Store', 1], ['Your sales Dashboard', 1]], tag: 'On top of any license' };
+  const IDS = ['none', 'basic', 'standard', 'premium'];
+  const tierName = t => t > 0 ? (IDS[t] || 'premium').toUpperCase() : 'none';
+  const isDev = me => !!me && (me.developer || me.tier === 4);
   const priceOf = id => PRICES && PRICES.licenses ? Number(PRICES.licenses[id]) || 0 : 0;
   let armed = null, note = null;   // note: { idx, text, kind } under a tier's button
 
   function renderTiers() {
     if (!PRICES) return;
     const me = Acct.me;
-    const have = me ? me.tier : 0;
-    $('#tiers').innerHTML = PRICES.tiers.map((t, i) => {
+    const have = me ? Math.min(me.tier, 3) : 0;
+    $('#tiers').innerHTML = PRICES.tiers.filter(t => t.id !== 'developer').map((t, i) => {
       const idx = i + 1, info = TIER_INFO[t.id] || { lines: [], look: 'rainbow' };
       const full = priceOf(t.id), cost = Math.max(0, full - (have > 0 ? priceOf(IDS[have]) : 0));
       let btn;
@@ -122,20 +124,40 @@
         ${btn}
         <p class="msg ${note && note.idx === idx ? note.kind : ''}" data-msg="${idx}">${note && note.idx === idx ? esc(note.text) : ''}</p>
       </article>`;
-    }).join('');
+    }).join('') + devCard(me);
     MicoLogo.mount($('#tiers'));
+  }
+  function devCard(me) {
+    const cost = priceOf('developer'), idx = 'dev';
+    let btn;
+    if (!me) btn = `<button class="btn btn-ghost" data-buy="dev">Log in to buy</button>`;
+    else if (isDev(me)) btn = `<button class="btn owned" disabled>You have it</button>`;
+    else if (me.balance < cost) btn = `<button class="btn btn-ghost" data-short="${cost - me.balance}">Need ${num(cost - me.balance)} more Micoin</button>`;
+    else if (armed === idx) btn = `<button class="btn" data-buy="dev" data-go="1">Confirm: pay ${num(cost)} Micoin</button>`;
+    else btn = `<button class="btn btn-ghost" data-buy="dev">Add for ${num(cost)} Micoin</button>`;
+    return `
+      <article class="tier rv in dev">
+        <span class="flag dev">ADD-ON</span>
+        <span class="dev-tag">DEV</span>
+        <h3>+ DEVELOPER</h3>
+        <div class="price"><b>${num(cost)}</b><span>Micoin</span></div>
+        <div class="up">${esc(DEV_INFO.tag)}</div>
+        <ul>${DEV_INFO.lines.map(([l, ok]) => `<li class="${ok ? '' : 'no'}">${esc(l)}</li>`).join('')}</ul>
+        ${btn}
+        <p class="msg ${note && note.idx === idx ? note.kind : ''}" data-msg="dev">${note && note.idx === idx ? esc(note.text) : ''}</p>
+      </article>`;
   }
   $('#tiers').addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.short) { openAcct(); $('#meMsg').className = 'msg'; $('#meMsg').textContent = 'Redeem a Micoin code to top up.'; return; }
-    const idx = Number(b.dataset.buy); if (!idx) return;
+    const idx = b.dataset.buy === 'dev' ? 'dev' : Number(b.dataset.buy); if (!idx) return;
     if (!Acct.me) { openAcct('login'); return; }
     if (!b.dataset.go) { armed = idx; renderTiers(); clearTimeout(renderTiers.t); renderTiers.t = setTimeout(() => { armed = null; renderTiers(); }, 5000); return; }
     armed = null; b.disabled = true; b.textContent = 'Buying…';
     try {
       note = null;
-      const r = await Acct.buyLicense(idx);
-      note = { idx, kind: 'ok', text: `Done: ${tierName(r.tier)} is yours. ${num(r.balance)} Micoin left.` };
+      const r = idx === 'dev' ? await Acct.buyDeveloper() : await Acct.buyLicense(idx);
+      note = { idx, kind: 'ok', text: `Done: ${idx === 'dev' ? 'the Developer add-on' : tierName(r.tier)} is yours. ${num(r.balance)} Micoin left.` };
     } catch (err) { note = { idx, kind: 'err', text: err.message }; }
     renderTiers();
   });
@@ -217,6 +239,7 @@
       const bits = [];
       if (r.micoin) bits.push(`${num(r.micoin)} Micoin`);
       if (r.tier) bits.push(`the ${tierName(r.tier)} license`);
+      if (r.developer || r.tier === 4) bits.push('the Developer add-on');
       say(msg, `Redeemed: ${bits.join(' and ') || 'done'}.`, 'ok');
     } catch (err) { say(msg, err.message, 'err'); }
   });
@@ -226,11 +249,11 @@
   function paintAccount(me) {
     const b = $('#acctBtn');
     if (me) {
-      b.innerHTML = `<span>${esc(me.username)}</span><span class="coin-s">${num(me.balance)} ◎</span>${me.tier ? `<span class="tier-s t${me.tier}">${tierName(me.tier)}</span>` : ''}`;
+      b.innerHTML = `<span>${esc(me.username)}</span><span class="coin-s">${num(me.balance)} ◎</span>${me.tier ? `<span class="tier-s t${Math.min(me.tier, 3)}">${tierName(me.tier)}</span>` : ''}${isDev(me) ? '<span class="tier-s dev">DEV</span>' : ''}`;
       b.setAttribute('aria-label', `${me.username}: ${me.balance} Micoin, ${tierName(me.tier)} license`);
       $('#meName').textContent = me.username;
       $('#meCoin').textContent = num(me.balance);
-      $('#meTier').textContent = tierName(me.tier);
+      $('#meTier').textContent = tierName(me.tier) + (isDev(me) ? ' + Developer' : '');
     } else { b.textContent = 'Log in'; b.removeAttribute('aria-label'); }
     if (dlg.open) { $('#paneAuth').hidden = !!me; $('#paneMe').hidden = !me; }
     renderTiers();

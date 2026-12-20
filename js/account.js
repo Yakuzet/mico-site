@@ -1,6 +1,6 @@
 // MICO accounts on the website: Supabase Auth and the MICO RPCs over plain fetch (no library).
 // Only the public anon key is used (config.json): everything that touches Micoin or tiers runs in the server's
-// own functions (me, redeem_code, buy_license), which check the caller themselves.
+// own functions (me, redeem_code, buy_license, buy_developer), which check the caller themselves.
 'use strict';
 window.MicoAccount = (() => {
   const KEY = 'mico.session';
@@ -117,6 +117,11 @@ window.MicoAccount = (() => {
     },
     async buyLicense(tier) {
       const r = await call('/rest/v1/rpc/buy_license', { auth: true, body: { p_tier: tier } });
+      await refreshMe();
+      return r;
+    },
+    async buyDeveloper() {
+      const r = await call('/rest/v1/rpc/buy_developer', { auth: true, body: {} });
       await refreshMe();
       return r;
     },
