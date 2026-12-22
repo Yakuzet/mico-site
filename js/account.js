@@ -96,6 +96,14 @@ window.MicoAccount = (() => {
       return h;
     },
     async signUp(email, password, username) {
+      // the server's own rules first: countries MICO is not available in, and names it does not allow
+      let region = null, named = true;
+      try {
+        region = await call('/rest/v1/rpc/region_open', { body: {} });
+        named = await call('/rest/v1/rpc/name_allowed', { body: { p_text: username } });
+      } catch { /* a server without these checks */ }
+      if (region && region.open === false) throw new AccountError(region.message || 'MICO is not available in your country.');
+      if (named === false) throw new AccountError('This username is not allowed on MICO. Pick another one.');
       const back = location.origin + location.pathname;
       const t = await call('/auth/v1/signup', { query: '?redirect_to=' + encodeURIComponent(back), body: { email, password, data: { username, display_name: username } } });
       if (t && t.access_token) { keep(t); await refreshMe(); return { session: true }; }
