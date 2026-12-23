@@ -1,19 +1,19 @@
 {
- "tag_name": "v6.6.7",
- "name": "MICO v6.6.7",
- "published_at": "2026-12-22T20:44:16.896Z",
+ "tag_name": "v6.8.3",
+ "name": "MICO v6.8.3",
+ "published_at": "2026-12-23T11:45:39.665Z",
  "assets": [
   {
    "name": "MICO-Setup.exe",
    "browser_download_url": "https://yakuzet.github.io/mico-site/download/MICO-Setup.exe",
    "size": 50176,
-   "digest": "sha256:fa66a5314fa027421ae89ee1e0125b2a1dfb183c3c82d6c6b0b2d012df1220c8"
+   "digest": "sha256:443b713d03e6d5352a6147fcbe008232154be682cb01c2405f5ddf01b423d74c"
   },
   {
    "name": "MICO-win-x64.zip",
    "browser_download_url": "https://yakuzet.github.io/mico-site/download/MICO-win-x64.zip",
-   "size": 54803259,
-   "digest": "sha256:3789d5ffeed2ee5e94a76dc09ad083fa3a7c28da8278ceaa10ba73e6f2be4769"
+   "size": 54926341,
+   "digest": "sha256:9ad20632a75ffc93f36879551456b74750649cd99df7f1fb9d623911975e169b"
   }
  ]
 }
