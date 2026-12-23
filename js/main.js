@@ -50,7 +50,7 @@
     { lic: '83c96921bf4ef9dc61b12683e4dafc36', game: 'Hello', img: 'hello', genre: 'Demo', developer: 'MICO Team', tier: 'legacy', price: 0, everyone: true, spine: '#30304a' },
   ];
   function renderGames() {
-    $('#gameRail').innerHTML = GAMES.map(g => `
+    $('#gameRail').innerHTML = GAMES.filter(g => g.developer !== 'MICO Team').map(g => `
       <a class="game" href="#download" style="--spine:${esc(g.spine || '#333')}" title="${esc(g.game)}">
         <div class="boxart"><img src="${esc(g.src || `img/games/${g.img}.png`)}" alt="${esc(g.game)} box art" width="300" height="450" loading="lazy"></div>
         <h3>${esc(g.game)}</h3>
