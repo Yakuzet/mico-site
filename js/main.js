@@ -19,7 +19,7 @@
   const CHIPS = [
     { i: 'res', c: '#3fd0ff', t: 'Resolution Expander', d: 'A huge 384 × 320 screen with a 64 × 64 tile world and 9-bit scrolling. 50% more sprites per line, and sprites up to 32 × 32.', s: ['.cart resx', '384 × 320', '12 units / line'] },
     { i: 'fx', c: '#ff9a3d', t: '3D chip', d: 'A little graphics processor on the cartridge: it transforms vertices and draws flat and shaded triangles into its own two framebuffers.', s: ['.cart fx', '49,152 cycles / frame', '4× the CPU'] },
-    { i: 'speech', c: '#ff4596', t: 'Speech chip', d: 'A voice, like the speech chips of the early 80s. Words are lists of phonemes, and talking costs the CPU nothing.', s: ['.cart speech', '41 phonemes', 'pitch control'] },
+    { i: 'speech', c: '#ff4596', t: 'Speech chip', d: 'A clear voice for PREMIUM games, and a simple one for every other game. Words are lists of phonemes, and talking costs the CPU nothing.', s: ['.cart speech', '.cart voice', '41 phonemes', 'pitch control'] },
     { i: 'boost', c: '#2fe46c', t: 'Clock Booster', d: 'Doubles the frame rate to 60 fps and adds a second CPU core in parallel: four times the CPU time for the game.', s: ['.cart boost', '60 fps', '2 cores'] },
     { i: 'battery', c: '#ffc83d', t: 'Battery save', d: 'Up to 128 KB of cart RAM, kept when the console is off. Your progress is waiting next time.', s: ['.cart ram 8, battery', 'up to 128 KB'] },
     { i: 'rom', c: '#9b7bff', t: 'Big ROM', d: 'Cartridges from 1 KB up to 1 MB. The console sees 8 KB at a time and swaps 4 KB banks in a single write.', s: ['1 KB – 1 MB', '4 KB banks', 'cart VRAM up to 64 KB'] },
