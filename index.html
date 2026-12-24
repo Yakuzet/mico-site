@@ -35,11 +35,10 @@
 <section class="story" id="story" aria-label="Inside MICO">
   <div class="stage" id="stage">
     <div class="glow" aria-hidden="true"></div>
-    <div class="viewport" id="viewport" aria-hidden="true">
-      <div class="camera" id="camera"></div>
-    </div>
+    <img class="model-still" id="modelStill" src="img/console.webp" alt="The MICO console with a cartridge in its slot" width="807" height="826">
+    <canvas class="model" id="model" aria-hidden="true"></canvas>
 
-    <div class="cap cap-hero" data-a="0" data-b="0.085">
+    <div class="cap cap-hero" data-a="0" data-b="0.075">
       <p class="eyebrow">Fantasy console</p>
       <h1>Tiny console.<br><span class="grad">Big chips.</span></h1>
       <p class="lede">An honest 8-bit machine with 1.5 KB of RAM, and cartridges that bring the rest.</p>
@@ -50,13 +49,13 @@
       <p class="scroll-hint">Scroll to open it</p>
     </div>
 
-    <div class="cap cap-side" data-a="0.12" data-b="0.27">
+    <div class="cap cap-side" data-a="0.11" data-b="0.26">
       <p class="eyebrow pink">The cartridge</p>
       <h2>Every game is a cartridge.</h2>
-      <p>From 1 KB to 1 MB of ROM, seen 8 KB at a time. Plug it in: the console reads the chips on board and boots it.</p>
+      <p>From 1 KB to 1 MB of ROM, seen 8 KB at a time. It slides in flat, right under the screen: the console reads the chips on board, checks the license and boots it.</p>
     </div>
 
-    <div class="cap cap-side" data-a="0.31" data-b="0.49">
+    <div class="cap cap-side" data-a="0.29" data-b="0.43">
       <p class="eyebrow cyan">Inside the console</p>
       <h2>An honest 8-bit.</h2>
       <ul class="stats">
@@ -69,17 +68,23 @@
       </ul>
     </div>
 
-    <div class="cap cap-side" data-a="0.52" data-b="0.64">
+    <div class="cap cap-side" data-a="0.45" data-b="0.58">
       <p class="eyebrow gold">Every byte counts</p>
       <h2>12,288 cycles a frame.</h2>
       <p>Game logic, music and drawing all have to fit. No multiply, no divide, no interrupts. The limits are the point: they make the games.</p>
     </div>
 
-    <div class="cap cap-side" data-a="0.68" data-b="0.97">
+    <div class="cap cap-side" data-a="0.63" data-b="0.82">
       <p class="eyebrow green">Inside the cartridge</p>
       <h2>Chips that go beyond the console.</h2>
-      <p>When a game needs more, its cartridge brings it: a 3D chip, a voice, a bigger screen, a second CPU core, a save that lasts.</p>
+      <p>Every cartridge has the same board, with a place for each chip. A game fills only the places it needs: a 3D chip, a voice, a bigger screen, a second CPU core, a save that lasts.</p>
       <ol class="chip-list" id="chipList"></ol>
+    </div>
+
+    <div class="cap cap-side" data-a="0.86" data-b="1">
+      <p class="eyebrow violet">The Expansion Pack</p>
+      <h2>Still not enough? Plug in more.</h2>
+      <p>The MICO Expansion Pack goes into the cartridge slot, and the cartridge goes into the Pack. Games made for it get up to five CPU cores, 60 frames a second and seven sound channels. Mind the heat: that is what the Cooler Unit on top is for.</p>
     </div>
 
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
@@ -141,7 +146,7 @@
     <div class="bento">
       <article class="tile t-wide t-store">
         <h3>The MICO Store</h3>
-        <p>A rotating showcase, aisles for LEGACY, standard and PREMIUM games, and a page for every game with its box, screenshots and stars. Release dates and pre-orders, award badges for top-rated games, and 90% of every purchase goes to the game's makers.</p>
+        <p>A rotating showcase, aisles for LEGACY, standard and PREMIUM games, and a page for every game with its box, screenshots and stars. Release dates and pre-orders, award badges for top-rated games, and 85% of every purchase goes to the game's makers.</p>
       </article>
       <article class="tile t-coin">
         <div class="coin" aria-hidden="true">M</div>
@@ -153,8 +158,8 @@
         <p>Log in and your Library, Micoin, play time and purchases follow you to any computer.</p>
       </article>
       <article class="tile">
-        <h3>A box you can hold</h3>
-        <p>Drag a game's 3D box to see the cover, the spine and the back, lit softly over its reflection.</p>
+        <h3>Things you can hold</h3>
+        <p>Turn a game's 3D box to read the back. Turn the MICO itself round, open its shell, and look inside any cartridge you own to see its chips.</p>
       </article>
       <article class="tile t-dev">
         <h3>Make your own</h3>
@@ -163,7 +168,7 @@
       </article>
       <article class="tile t-wide t-tour">
         <h3>Take the tour</h3>
-        <p>Press <kbd>?</kbd> anywhere in the app: the mainboard, the cartridge chips, a timeline of consoles, what 8 KB can hold, and how licenses, Micoin and the Store work.</p>
+        <p>Press <kbd>?</kbd> anywhere in the app: open the console and a cartridge in 3D, plug in the Expansion Pack, see a timeline of consoles, what 8 KB can hold, and how licenses, Micoin and the Store work.</p>
       </article>
     </div>
   </div>
@@ -281,6 +286,7 @@
 </dialog>
 
 <script src="js/logo.js"></script>
+<script src="js/mico3d.js"></script>
 <script src="js/scene.js"></script>
 <script src="js/account.js"></script>
 <script src="js/main.js"></script>
