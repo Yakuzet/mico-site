@@ -149,7 +149,7 @@
   }
   $('#tiers').addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.short) { openAcct(); $('#meMsg').className = 'msg'; $('#meMsg').textContent = 'Redeem a Micoin code to top up.'; return; }
+    if (b.dataset.short) { openAcct(); $('#meMsg').className = 'msg'; $('#meMsg').textContent = 'Play your games in MICO to earn Micoin, or redeem a code.'; return; }
     const idx = b.dataset.buy === 'dev' ? 'dev' : Number(b.dataset.buy); if (!idx) return;
     if (!Acct.me) { openAcct('login'); return; }
     if (!b.dataset.go) { armed = idx; renderTiers(); clearTimeout(renderTiers.t); renderTiers.t = setTimeout(() => { armed = null; renderTiers(); }, 5000); return; }
@@ -163,12 +163,11 @@
   });
   (async () => {
     try { PRICES = await (await fetch('data/prices.json')).json(); } catch { PRICES = null; }
-    if (PRICES) { $('#disclaimerText').textContent = PRICES.disclaimer; renderTiers(); }
+    if (PRICES) renderTiers();
     try {   // the server's own prices are the ones buy_license charges
       const live = await Acct.prices();
       if (live && live.licenses && PRICES) {
         for (const id of Object.keys(PRICES.licenses)) if (live.licenses[id] && live.licenses[id].micoin) PRICES.licenses[id] = live.licenses[id].micoin;
-        if (live.disclaimer) $('#disclaimerText').textContent = live.disclaimer;
         renderTiers();
       }
     } catch { /* the bundled prices stay */ }

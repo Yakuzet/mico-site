@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Payment · MICO</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07050d">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="pay-page">
+<!-- MICO opens this page as pay.html#order=<order id>&price=<the shop's price id>. The payment window is Paddle's own
+     (js/pay.js); no card number ever touches MICO. With no "pay" token in config.json it only says "not open yet". -->
+<main class="pay" id="pay" data-state="wait" aria-live="polite">
+  <a class="pay-logo" href="./" aria-label="MICO home"><span class="logo" data-h="30"></span></a>
+  <p class="pay-test" id="payTest" hidden>TEST: no real money moves here.</p>
+
+  <section data-s="wait">
+    <div class="pay-mark spin" aria-hidden="true"></div>
+    <h1>One moment.</h1>
+    <p>The payment page is getting ready.</p>
+    <noscript><p>This page needs JavaScript. Switch it on in your browser and load the page again.</p></noscript>
+  </section>
+
+  <section data-s="closed" hidden>
+    <div class="pay-mark" aria-hidden="true">◔</div>
+    <h1>Not open yet.</h1>
+    <p>Nothing on MICO can be bought with real money right now. You earn Micoin by playing, and Micoin buy games, licenses and more in the MICO Store.</p>
+  </section>
+
+  <section data-s="link" hidden>
+    <div class="pay-mark" aria-hidden="true">?</div>
+    <h1>Start in MICO.</h1>
+    <p>This page needs an order. Open the Store in MICO, pick a pack, and MICO brings you here.</p>
+    <p class="fine">Came from MICO? Then the link is too old or was cut. Pick the pack again.</p>
+  </section>
+
+  <section data-s="open" hidden>
+    <div class="pay-pack"><b data-f="amount"></b><span data-f="price"></span></div>
+    <h1>Pay in the window.</h1>
+    <p>The payment window belongs to Paddle, our shop partner. It shows the final price with tax. MICO never sees your card.</p>
+    <button class="btn" type="button" data-go>Open the payment window</button>
+    <p class="fine">Only pay if you opened this page from your own MICO.</p>
+  </section>
+
+  <section data-s="done" hidden>
+    <div class="pay-mark good" aria-hidden="true">✓</div>
+    <h1>Done. Thank you!</h1>
+    <p>Go back to MICO, your <span data-f="name">Nova</span> arrive in a moment.</p>
+    <p class="fine">You can close this page. Paddle sends the receipt by email: keep it, it helps if something is missing.</p>
+  </section>
+
+  <section data-s="cancelled" hidden>
+    <div class="pay-mark" aria-hidden="true">×</div>
+    <h1>Cancelled.</h1>
+    <p>You closed the payment window. Nothing was paid.</p>
+    <button class="btn" type="button" data-go>Open it again</button>
+    <p class="fine">Changed your mind? Close this page and go back to MICO.</p>
+  </section>
+
+  <section data-s="failed" hidden>
+    <div class="pay-mark bad" aria-hidden="true">!</div>
+    <h1>That did not work.</h1>
+    <p data-f="why">The payment did not go through.</p>
+    <button class="btn" type="button" data-go>Try again</button>
+    <p class="fine">Already got a receipt by email? Then do not pay again: go back to MICO, your <span data-f="name">Nova</span> are on the way.</p>
+  </section>
+
+  <p class="pay-legal" data-legal hidden><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds</a></p>
+</main>
+<script src="js/logo.js"></script>
+<script src="js/pay.js"></script>
+</body>
+</html>

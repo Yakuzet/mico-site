@@ -253,8 +253,6 @@ h1 { font-size: clamp(40px, min(8.4vw, 11.5vh), 112px); letter-spacing: -.045em;
 .tier .msg { margin: 10px 0 0; }
 @media (max-width: 1040px) { .tiers { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .tiers { grid-template-columns: 1fr; } }
-.disclaimer { margin: 34px auto 0; max-width: 760px; text-align: center; color: var(--mute); font-size: 15px; padding: 18px 22px; border-radius: 16px; border: 1px dashed rgba(255,255,255,.16); }
-.disclaimer strong { display: block; color: var(--ink); margin-bottom: 4px; }
 
 /* download */
 .download { overflow: hidden; }
@@ -309,3 +307,45 @@ h1 { font-size: clamp(40px, min(8.4vw, 11.5vh), 112px); letter-spacing: -.045em;
   .scroll-hint { display: none; }
 }
 
+
+/* the payment page */
+.pay-page { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 28px 16px; background: radial-gradient(90% 60% at 50% 0, #1c1230, var(--bg) 70%); }
+.pay { width: min(460px, 100%); text-align: center; border: 1px solid var(--line); border-radius: 28px; padding: 34px 28px 28px; background: rgba(18, 13, 30, .85); box-shadow: 0 40px 120px -30px rgba(0,0,0,.9); }
+.pay-logo { display: inline-flex; margin-bottom: 28px; }
+.pay h1 { font-size: clamp(30px, 8vw, 38px); letter-spacing: -.03em; }
+.pay p { color: var(--mute); margin: 14px 0 0; }
+.pay .btn { margin-top: 24px; width: 100%; }
+.pay .fine { font-size: 13px; line-height: 1.5; color: #8d86a6; margin-top: 18px; }
+.pay-mark { width: 68px; height: 68px; margin: 0 auto 20px; border-radius: 50%; display: grid; place-items: center; font: 700 32px/1 var(--sans); color: var(--mute); background: rgba(255,255,255,.07); }
+.pay-mark.good { color: #06220f; background: var(--green); }
+.pay-mark.bad { color: #2a0011; background: var(--pink); }
+.pay-mark.spin { background: none; border: 5px solid rgba(255,255,255,.12); border-top-color: var(--gold); animation: payspin 1s linear infinite; }
+@keyframes payspin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .pay-mark.spin { animation-duration: 4s; } }
+.pay-pack { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 26px; padding: 16px 20px; border-radius: 16px; background: rgba(155, 123, 255, .14); border: 1px solid rgba(155, 123, 255, .35); }
+.pay-pack b { font-size: 22px; } .pay-pack span { color: var(--mute); font-weight: 600; }
+.pay .pay-test { margin: 0 0 22px; padding: 9px 12px; border-radius: 10px; background: var(--gold); color: #2a1a00; font-weight: 700; font-size: 14px; }
+.pay .pay-legal { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; }
+[hidden] { display: none !important; }
+
+/* earning Micoin, the packs, the ad place */
+.earn { margin: 44px auto 0; max-width: 960px; border: 1px solid var(--line); border-radius: var(--r); padding: 30px 32px; background: linear-gradient(180deg, rgba(255, 200, 61, .09), rgba(255,255,255,.02)); }
+.earn h3 { font-size: 26px; } .earn > p { color: var(--mute); margin: 10px 0 0; }
+.earn ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.earn li b { display: block; color: var(--gold); margin-bottom: 4px; } .earn li { color: var(--mute); font-size: 15px; }
+.packs { margin: 20px auto 0; max-width: 960px; border: 1px solid var(--line); border-radius: var(--r); padding: 30px 32px; background: rgba(155, 123, 255, .08); }
+.packs h3 { font-size: 26px; } .packs p { color: var(--mute); margin: 10px 0 0; }
+.pack-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.pack-list div { flex: 1 1 130px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.05); } .pack-list b { display: block; } .pack-list span { color: var(--mute); font-size: 14px; }
+@media (max-width: 720px) { .earn, .packs { padding: 24px 22px; } .earn ul { grid-template-columns: 1fr; } }
+.ad { padding: 26px 0; } .ad small { display: block; color: #8d86a6; font-size: 12px; margin-bottom: 8px; text-align: center; }
+.ad-ask { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; text-align: center; color: var(--mute); font-size: 15px; }
+.ad-ask p { margin: 0; max-width: 560px; }
+.linkish { border: 0; background: none; padding: 0; font: inherit; color: var(--mute); cursor: pointer; } .linkish:hover { color: var(--ink); }
+
+/* terms, privacy, refunds */
+.doc { width: min(760px, 100% - 40px); margin: 0 auto; padding: 48px 0 80px; }
+.doc h1 { font-size: clamp(34px, 7vw, 52px); margin-top: 34px; } .doc h2 { font-size: 22px; margin: 38px 0 0; letter-spacing: -.015em; }
+.doc p, .doc li { color: #c9c4d8; } .doc p { margin: 12px 0 0; } .doc ul { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 7px; }
+.doc .when { color: var(--mute); font-size: 14px; } .doc nav { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mute); }
+.doc .draft { margin-top: 26px; padding: 16px 20px; border-radius: 14px; background: var(--gold); color: #2a1a00; font-weight: 600; } .doc mark { background: rgba(255, 200, 61, .25); color: var(--gold); border-radius: 4px; padding: 0 4px; }

@@ -1,5 +1,9 @@
 {
- "about": "Public by design: the MICO Supabase project URL and its anon key (role anon). No other key ever goes here.",
+ "about": "Public by design: the MICO Supabase project URL and its anon key (role anon), the website's own address (site), and its switches. pay.token is Paddle's client-side token (live_... or test_...), never an API key. No other key ever goes here.",
  "url": "https://uoelgpebzuxvybtniusy.supabase.co",
- "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVvZWxncGVienV4dnlidG5pdXN5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MDg3MTgsImV4cCI6MjExMzI4NDcxOH0.4szG4vYu9wZhVzNi979Ww2tqOamprZBZ3P15UNiOxns"
+ "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVvZWxncGVienV4dnlidG5pdXN5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MDg3MTgsImV4cCI6MjExMzI4NDcxOH0.4szG4vYu9wZhVzNi979Ww2tqOamprZBZ3P15UNiOxns",
+ "site": "https://yakuzet.github.io/mico-site/",
+ "legalReady": false,
+ "pay": { "environment": "live", "token": "" },
+ "ads": { "on": false, "client": "", "slot": "" }
 }

@@ -151,7 +151,7 @@
       <article class="tile t-coin">
         <div class="coin" aria-hidden="true">M</div>
         <h3>Micoin</h3>
-        <p>MICO's own coin. Get it from codes, spend it in the Store. It is not real money.</p>
+        <p>MICO's own coin. Earn it by playing your games, get it from codes, and spend it in the Store.</p>
       </article>
       <article class="tile">
         <h3>Your games, anywhere</h3>
@@ -196,6 +196,18 @@
   </div>
 </section>
 
+<!-- ======================= One ad place: off unless config.json "ads" is on ======================= -->
+<aside class="ad" id="ad" hidden aria-label="Advertisement">
+  <div class="wrap">
+    <div class="ad-ask" id="adAsk" hidden>
+      <p>May we show an ad here? Google then uses cookies and data about your visit. MICO works the same without it.</p>
+      <button class="btn btn-ghost btn-small" type="button" id="adYes">Yes, show ads</button>
+      <button class="btn btn-ghost btn-small" type="button" id="adNo">No ads</button>
+    </div>
+    <div id="adPlace" hidden><small>Advertisement</small></div>
+  </div>
+</aside>
+
 <!-- ======================= Licenses ======================= -->
 <section class="section" id="licenses">
   <div class="wrap">
@@ -203,9 +215,19 @@
     <h2 class="big center">Pick your MICO.</h2>
     <p class="sub center">Your license decides which cartridges your console plays. Buy it with Micoin and it is active at once, on every computer you log in to. Upgrading pays only the difference. Making games? Add Developer to any license.</p>
     <div class="tiers" id="tiers"></div>
-    <div class="disclaimer" id="disclaimer">
-      <strong>Micoin is not real money.</strong>
-      <span id="disclaimerText">These prices are not real and never will be. If you want to support MICO, support options will come later.</span>
+    <div class="earn" id="earn">
+      <h3>Play to earn Micoin.</h3>
+      <p>Log in, play the games in your Library, and Micoin land in your wallet while you play. Free games pay too.</p>
+      <ul>
+        <li><b>Play</b>Every minute you really play pays a little. Bigger games pay more.</li>
+        <li><b>Finish</b>Reach the end of a game and you have about its price back.</li>
+        <li><b>Take the challenge</b>Finish it in its time, or collect three of its achievements, for an extra on top.</li>
+      </ul>
+    </div>
+    <div class="packs" id="packs" hidden>
+      <h3 id="packsName">Nova</h3>
+      <p>In a hurry? Everything that costs Micoin can also be paid this way. Prices in US dollars, tax may be added. <span id="packsOpen"></span></p>
+      <div class="pack-list" id="packList"></div>
     </div>
   </div>
 </section>
@@ -234,7 +256,7 @@
   <div class="wrap foot-in">
     <span class="logo" data-h="18"></span>
     <p>MICO is a fantasy console by MICO Team. Developed by Yakuzet.</p>
-    <p><a href="https://github.com/Yakuzet/mico">MICO SDK on GitHub</a> · <a href="#licenses">Licenses</a> · <a href="#download">Download</a></p>
+    <p><a href="https://github.com/Yakuzet/mico">MICO SDK on GitHub</a> · <a href="#licenses">Licenses</a> · <a href="#download">Download</a> · <a href="developers.html">For developers</a><span data-legal hidden> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds</a></span><button class="linkish" type="button" id="adChange" hidden>&nbsp;· Ad choice</button></p>
   </div>
 </footer>
 
@@ -290,5 +312,6 @@
 <script src="js/scene.js"></script>
 <script src="js/account.js"></script>
 <script src="js/main.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

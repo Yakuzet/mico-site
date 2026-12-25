@@ -30,10 +30,9 @@
     }
   ],
   "licenses": {
-    "basic": 665,
-    "standard": 1325,
-    "premium": 1990,
+    "basic": 400,
+    "standard": 600,
+    "premium": 1200,
     "developer": 3315
-  },
-  "disclaimer": "These prices are not real and never will be. If you want to support MICO, support options will come later."
+  }
 }
